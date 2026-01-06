@@ -1,0 +1,17 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/ {
+	msm261d3526hicpm-c-en {
+		regulator-boot-on;
+	};
+};
+
+dmic_dev: &pdm0 {
+    status = "okay";
+    
+    /* * 드라이버가 8000 Hz를 생성할 수 있도록
+     * 안정적인 32MHz 클럭(PCLK32M)을 마스터 클럭으로 사용합니다.
+     */
+    clock-source = "PCLK32M";
+};
