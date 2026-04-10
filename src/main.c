@@ -5,7 +5,6 @@
 
 #include <zephyr/types.h>
 #include <zephyr/kernel.h>
-#include <zephyr/usb/usb_device.h>
 #include <zephyr/device.h>
 #include <zephyr/devicetree.h>
 #include <soc.h>
@@ -24,7 +23,8 @@
 #define LOG_MODULE_NAME peripheral_uart
 LOG_MODULE_REGISTER(LOG_MODULE_NAME);
 
-#define STACKSIZE 4096 
+#define MAIN_STACK_SIZE 4096   // 메인 함수용
+#define DMIC_STACK_SIZE 8192   // 오디오 스레드용
 #define PRIORITY 7
 
 #define DEVICE_NAME CONFIG_BT_DEVICE_NAME
@@ -39,17 +39,18 @@ static struct k_work adv_work;
 static bool nus_notifications_enabled = false;
 
 // --- [설정] 16비트 음질 유지 ---
-#define MAX_SAMPLE_RATE  12500
+#define MAX_SAMPLE_RATE  16000
 #define SAMPLE_BIT_WIDTH 16
 #define BYTES_PER_SAMPLE sizeof(int16_t)
 
-// 100ms 단위 전송 (안정성 최적값)
+// 100ms 단위 전송 
 #define BLOCK_SIZE(_sample_rate, _number_of_channels) \
     (BYTES_PER_SAMPLE * (_sample_rate / 10) * _number_of_channels)
+
 #define READ_TIMEOUT     1000
 #define AUDIO_CHANNELS   1 
 #define MAX_BLOCK_SIZE   BLOCK_SIZE(MAX_SAMPLE_RATE, AUDIO_CHANNELS)
-#define BLOCK_COUNT      64
+#define BLOCK_COUNT      30
 K_MEM_SLAB_DEFINE_STATIC(mem_slab, MAX_BLOCK_SIZE, BLOCK_COUNT, 4);
 
 static const struct device *const dmic_dev = DEVICE_DT_GET(DT_NODELABEL(dmic_dev));
@@ -93,12 +94,11 @@ static void connected(struct bt_conn *conn, uint8_t err) {
 
 
     // 2. 연결 간격 단축 요청 (Connection Interval)
-    // 16비트 데이터를 보내려면 폰과 최대한 자주(7.5ms) 대화
     struct bt_le_conn_param conn_param = {
-        .interval_min = 6, // 7.5ms (고정)
-        .interval_max = 6, // 7.5ms (고정)
+        .interval_min = 12, // 15ms (고정 ios 기준 최소)
+        .interval_max = 12, // 15ms (고정)
         .latency = 0,
-        .timeout = 400,
+        .timeout = 400, //400 * 10ms = 4초동안 서로 아무 말이 없으면 연결 끊음
     };
 
     int int_err = bt_conn_le_param_update(current_conn, &conn_param);
@@ -107,8 +107,6 @@ static void connected(struct bt_conn *conn, uint8_t err) {
     } else {
         LOG_INF("Param Update requested (7.5ms)");
     }
-
-
 }
 
 static void disconnected(struct bt_conn *conn, uint8_t reason) {
@@ -121,6 +119,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason) {
     }
 }
 
+//이부분 다 빼기 nus flag...
 static void on_nus_send_enabled(enum bt_nus_send_status status) {
     LOG_INF("NUS notifications %s", (status == BT_NUS_SEND_STATUS_ENABLED) ? "enabled" : "disabled");
     nus_notifications_enabled = (status == BT_NUS_SEND_STATUS_ENABLED);
@@ -156,6 +155,8 @@ BT_CONN_CB_DEFINE(conn_callbacks) = {
 int main(void) {
     int blink_status = 0;
     int err = 0;
+
+    LOG_INF("=== Board Booted. Starting Application... ===");
     
     dk_leds_init();
     err = bt_enable(NULL);
@@ -171,6 +172,7 @@ int main(void) {
 
     k_work_init(&adv_work, adv_work_handler);
     advertising_start();
+    //연결 완료되면 ad stop
 
     for (;;) {
         dk_set_led(RUN_STATUS_LED, (++blink_status) % 2);
@@ -178,35 +180,30 @@ int main(void) {
     }
 }
 
-// #define CHUNK_LEN1 128
-// #define CHUNK_LEN2 1024
-// #define CHUNK_LEN3 2048
-// char data_ptr1[CHUNK_LEN1];
-// char data_ptr2[CHUNK_LEN2];
-// char data_ptr3[CHUNK_LEN3];
-
-// void fill_buffer_with_pattern(char *buf, size_t len) {
-//     for (size_t i = 0; i < len; i++) {
-//         // 0~25를 'a'~'z'로 변환하여 반복 저장
-//         buf[i] = 'a' + (i % 26);
-//     }
-// }
-
 
 // --- DMIC 스레드 (16비트 원본 전송) ---
+// --- DMIC 스레드 (모니터링 추가) ---
 void dmic_thread(void)
 {
     int ret;
-    k_sem_take(&ble_init_ok, K_FOREVER);
+    
+    uint32_t total_blocks = 0;      // 처리한 블록 수
+    int64_t last_print_time = k_uptime_get(); // 마지막 출력 시간
+
     LOG_INF("DMIC thread started");
 
-    if (!device_is_ready(dmic_dev)) return;
+    if (!device_is_ready(dmic_dev)) {
+        LOG_ERR("DMIC device is NOT ready!");
+        return; 
+    }
 
-    // 마이크 설정
+    k_sem_take(&ble_init_ok, K_FOREVER);
+
+    // [PDM 설정]
     stream.pcm_width = SAMPLE_BIT_WIDTH;
     stream.mem_slab = &mem_slab;
     cfg.io.min_pdm_clk_freq = 1000000;
-    cfg.io.max_pdm_clk_freq = 3500000;
+    cfg.io.max_pdm_clk_freq = 4000000;
     cfg.io.min_pdm_clk_dc = 40;
     cfg.io.max_pdm_clk_dc = 60;
     cfg.streams = &stream;
@@ -216,8 +213,15 @@ void dmic_thread(void)
     cfg.streams[0].pcm_rate = MAX_SAMPLE_RATE;
     cfg.streams[0].block_size = BLOCK_SIZE(cfg.streams[0].pcm_rate, cfg.channel.req_num_chan);
 
-    // 마이크 온 
     dmic_configure(dmic_dev, &cfg);
+    
+    //NRF_PDM->GAINL = 0x3C; // 왼쪽 채널 +10dB 증폭
+    //NRF_PDM->GAINR = 0x3C; // 오른쪽 채널 +10dB 증폭
+    // NRF_PDM->GAINL = 0x46; // 왼쪽 채널 +15dB 증폭
+    // NRF_PDM->GAINR = 0x46; // 오른쪽 채널 +15dB 증폭
+    NRF_PDM->GAINL = 0x50; // 왼쪽 채널 +20dB 증폭
+    NRF_PDM->GAINR = 0x50; // 오른쪽 채널 +20dB 증폭
+    
     dmic_trigger(dmic_dev, DMIC_TRIGGER_START);
     LOG_INF("DMIC started. Listening...");
 
@@ -225,89 +229,70 @@ void dmic_thread(void)
         void *buffer;
         uint32_t size;
 
-        // 1. 16비트 데이터 읽기 (2500 바이트)
+        // 1. 데이터 읽기
         ret = dmic_read(dmic_dev, 0, &buffer, &size, READ_TIMEOUT);
         if (ret < 0) {
-            LOG_ERR("DMIC read failed: %d", ret);
+            LOG_ERR("DMIC read failed: %d (Skipping...)", ret);
             continue;
         }
 
-        // 2. BLE 전송 (Notify 켜졌을 때만)
+        total_blocks++; 
+
+        // 2. BLE 전송 (라벨링 제거됨)
         if (current_conn && nus_notifications_enabled) {
             
             uint8_t *data_ptr = (uint8_t *)buffer;
             uint32_t bytes_sent = 0;
             
-            #define CHUNK_SIZE 244
+            // 최대 MTU 사이즈 (순수 데이터만 244바이트 꽉 채움)
+            #define CHUNK_SIZE 244 
+
+            // 타임아웃 설정
+            int64_t send_start_time = k_uptime_get();
 
             while (bytes_sent < size) {
+                // 100ms 지연 시 중단
+                if (k_uptime_get() - send_start_time > 100) {
+                    break;
+                }
+
+                // 남은 데이터 중 보낼 양 계산
                 uint32_t chunk_len = MIN(CHUNK_SIZE, size - bytes_sent);
-                
+
+                // tx_buf 복사 없이 원본 포인터(data_ptr)를 바로 전송
+                // 속도가 더 빠르고 메모리를 덜 씁니다.
                 ret = bt_nus_send(current_conn, data_ptr, chunk_len);
                 
                 if (ret) {
-                    // 실패시 잠시 대기 (백프레셔)
-                    // LOG_WRN("Wait..."); 
-                    k_sleep(K_MSEC(5)); 
+                    // 전송 실패(큐 가득 참) 시 잠시 대기
+                    k_sleep(K_MSEC(1)); 
                 } else {
                     bytes_sent += chunk_len;
                     data_ptr += chunk_len;
                 }
             }
         }
-        k_mem_slab_free(&mem_slab, buffer); //버퍼 다시 비워서 slab에 반납
-    }
-
-//     #define MAX_PACKET_SIZE 244
-
-//     fill_buffer_with_pattern(data_ptr1, CHUNK_LEN1);
-//     fill_buffer_with_pattern(data_ptr2, CHUNK_LEN2);
-//     fill_buffer_with_pattern(data_ptr3, CHUNK_LEN3);
-
-//     LOG_INF("Test data initialized.");
-
-//     char *current_test_ptr = data_ptr1;
-//     size_t total_len = CHUNK_LEN1;
-
-//     int ret = 0;
-
-//     k_sleep(K_SECONDS(1));
-
-//     while (1) {
         
-//         if (current_conn && nus_notifications_enabled) {
+        // 메모리 반납 
+        k_mem_slab_free(&mem_slab, buffer); 
+
+        // [3. 디버그 로그 (1초 주기)]
+        int64_t now = k_uptime_get();
+        if (now - last_print_time >= 1000) {
+            uint32_t free_slabs = k_mem_slab_num_free_get(&mem_slab);
             
-//             size_t offset = 0;
-            
-//             // 데이터를 조각내어 전송하는 루프
-//             while (offset < total_len) {
-//                 // 남은 데이터와 최대 패킷 크기 중 작은 것을 선택
-//                 size_t chunk_size = total_len - offset;
-//                 if (chunk_size > MAX_PACKET_SIZE) {
-//                     chunk_size = MAX_PACKET_SIZE;
-//                 }
+            if (free_slabs < 5) {
+                LOG_WRN("[Stats] WARNING: Low Memory! Free: %d/%d | TPS: %d", 
+                        free_slabs, BLOCK_COUNT, total_blocks);
+            } else {
+                LOG_INF("[Stats] Stable. (TPS: %d) | Free: %d/%d", 
+                        total_blocks, free_slabs, BLOCK_COUNT);
+            }
 
-//                 // 조각난 데이터 전송
-//                 // current_test_ptr + offset : 현재 보낼 위치
-//                 ret = bt_nus_send(current_conn, current_test_ptr + offset, chunk_size);
-
-//                 if (ret) {
-//                     // 전송 실패 시 (버퍼 가득 참 등) 잠시 대기 후 재시도
-//                     // offset을 증가시키지 않고 같은 데이터를 다시 시도하게 함
-//                     LOG_WRN("Send failed (err: %d), waiting...", ret);
-//                     k_sleep(K_MSEC(5)); // 짧게 대기
-//                 } else {
-//                     // 전송 성공 시 다음 조각으로 이동
-//                     offset += chunk_size;
-//                 }
-//             }
-//             LOG_INF("Sent total %d bytes complete", total_len);
-//         }
-//         k_sleep(K_SECONDS(1));
-//         //k_sleep(K_MSEC(500));   //1024:0.5초
-//         //k_sleep(K_MSEC(100));   //2048:0.1초
-//     }
-
+            total_blocks = 0;
+            last_print_time = now;
+        }
+    }
 }
 
-K_THREAD_DEFINE(dmic_thread_id, STACKSIZE * 2, dmic_thread, NULL, NULL, NULL, 6, 0, 0);
+K_THREAD_DEFINE(dmic_thread_id, DMIC_STACK_SIZE, dmic_thread, NULL, NULL, NULL, 6, 0, 0);
