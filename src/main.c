@@ -13,8 +13,8 @@
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/bluetooth/hci.h>
 #include <bluetooth/services/nus.h>
-#include <dk_buttons_and_leds.h>
-#include <zephyr/settings/settings.h>
+    #include <dk_buttons_and_leds.h>
+    #include <zephyr/settings/settings.h>
 #include <stdio.h>
 #include <string.h>
 #include <zephyr/logging/log.h>
@@ -62,6 +62,8 @@ static const struct bt_data ad[] = {
     BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
     BT_DATA(BT_DATA_NAME_COMPLETE, DEVICE_NAME, DEVICE_NAME_LEN),
 };
+
+
 static const struct bt_data sd[] = {
     BT_DATA_BYTES(BT_DATA_UUID128_ALL, BT_UUID_NUS_VAL),
 };
