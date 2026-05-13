@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog-complete.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-build.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-configure.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-download.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-install.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-mkdir.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-patch.rule"
+		},
+		{
+			"file" : "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"nrf_eog"
+		],
+		"name" : "nrf_eog"
+	}
+}

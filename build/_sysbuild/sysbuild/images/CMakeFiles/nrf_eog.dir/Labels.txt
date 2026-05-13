@@ -1,0 +1,13 @@
+# Target labels
+ nrf_eog
+# Source files and their labels
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/CMakeFiles/nrf_eog-complete.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-build.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-configure.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-download.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-install.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-mkdir.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-patch.rule
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/nrf_eog-prefix/src/nrf_eog-stamp/nrf_eog-update.rule

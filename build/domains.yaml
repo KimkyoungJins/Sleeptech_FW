@@ -1,0 +1,7 @@
+default: nrf_eog
+build_dir: /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build
+domains:
+  - name: nrf_eog
+    build_dir: /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog
+flash_order:
+  - nrf_eog

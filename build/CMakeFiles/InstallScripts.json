@@ -1,0 +1,14 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/bootloader/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/modules/nrf/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/modules/mcuboot/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/boards/cmake_install.cmake",
+		"/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/sysbuild/images/soc/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
