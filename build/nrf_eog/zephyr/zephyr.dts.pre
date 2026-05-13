@@ -1,7 +1,7 @@
 # 0 "/opt/nordic/ncs/v3.0.2/zephyr/misc/empty_file.c"
 # 0 "<built-in>"
 # 0 "<command-line>"
-# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts" 1
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts" 1
 
 
 
@@ -9,6 +9,14 @@
 
 
 /dts-v1/;
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 1
+
+
+
+
+
+
+
 # 1 "/opt/nordic/ncs/v3.0.2/zephyr/dts/arm/nordic/nrf52840_qiaa.dtsi" 1 3 4
 
 
@@ -742,8 +750,9 @@
         "nordic,nrf52", "simple-bus";
  };
 };
-# 9 "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts" 2
-# 1 "/opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition.dtsi" 1 3 4
+# 9 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 2
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition_uf2_sdv7.dtsi" 1 3 4
+
 
 
 
@@ -754,37 +763,41 @@
  chosen {
   zephyr,sram = &sram0;
   zephyr,flash = &flash0;
-  zephyr,code-partition = &slot0_partition;
+  zephyr,code-partition = &code_partition;
  };
 };
 
 &flash0 {
+# 26 "/opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition_uf2_sdv7.dtsi" 3 4
  partitions {
   compatible = "fixed-partitions";
   #address-cells = <1>;
   #size-cells = <1>;
 
-  boot_partition: partition@0 {
-   label = "mcuboot";
-   reg = <0x00000000 0x0000C000>;
+  reserved_partition_0: partition@0 {
+   label = "SoftDevice";
+   read-only;
+   reg = <0x00000000 0x00027000>;
   };
-  slot0_partition: partition@c000 {
-   label = "image-0";
-   reg = <0x0000C000 0x00077000>;
+  code_partition: partition@27000 {
+   label = "Application";
+   reg = <0x00027000 0x000C5000>;
   };
-  slot1_partition: partition@83000 {
-   label = "image-1";
-   reg = <0x00083000 0x00075000>;
+
+  storage_partition: partition@ec000 {
+   label = "Storage";
+   reg = <0x000ec000 0x00008000>;
   };
-# 43 "/opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition.dtsi" 3 4
-  storage_partition: partition@f8000 {
-   label = "storage";
-   reg = <0x000f8000 0x00008000>;
+
+  boot_partition: partition@f4000 {
+   label = "UF2";
+   read-only;
+   reg = <0x000f4000 0x0000c000>;
   };
  };
 };
-# 10 "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts" 2
-# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840-pinctrl.dtsi" 1
+# 10 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 2
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble-pinctrl.dtsi" 1
 
 
 
@@ -793,54 +806,32 @@
 &pinctrl {
  uart0_default: uart0_default {
   group1 {
-   psels = <((((((0) * 32U) + (6)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (5)) & 0x1FFU) << 0U) | ((2U & 0xFFU) << 24U))>;
+   psels = <((((((1) * 32U) + (11)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>;
   };
   group2 {
-   psels = <((((((0) * 32U) + (8)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (7)) & 0x1FFU) << 0U) | ((3U & 0xFFU) << 24U))>;
+   psels = <((((((1) * 32U) + (12)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
    bias-pull-up;
   };
  };
 
  uart0_sleep: uart0_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (6)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (8)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (5)) & 0x1FFU) << 0U) | ((2U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (7)) & 0x1FFU) << 0U) | ((3U & 0xFFU) << 24U))>;
-   low-power-enable;
-  };
- };
-
- uart1_default: uart1_default {
-  group1 {
-   psels = <((((((1) * 32U) + (1)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
-   bias-pull-up;
-  };
-  group2 {
-   psels = <((((((1) * 32U) + (2)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>;
-  };
- };
-
- uart1_sleep: uart1_sleep {
-  group1 {
-   psels = <((((((1) * 32U) + (1)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (2)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>;
+   psels = <((((((1) * 32U) + (11)) & 0x1FFU) << 0U) | ((0U & 0xFFU) << 24U))>,
+    <((((((1) * 32U) + (12)) & 0x1FFU) << 0U) | ((1U & 0xFFU) << 24U))>;
    low-power-enable;
   };
  };
 
  i2c0_default: i2c0_default {
   group1 {
-   psels = <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
+   psels = <((((((0) * 32U) + (7)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
   };
  };
 
  i2c0_sleep: i2c0_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
+   psels = <((((((0) * 32U) + (7)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
    low-power-enable;
   };
@@ -848,163 +839,164 @@
 
  i2c1_default: i2c1_default {
   group1 {
-   psels = <((((((0) * 32U) + (30)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (31)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (4)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (5)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
   };
  };
 
  i2c1_sleep: i2c1_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (30)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (31)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (4)) & 0x1FFU) << 0U) | ((12U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (5)) & 0x1FFU) << 0U) | ((11U & 0xFFU) << 24U))>;
    low-power-enable;
+  };
+ };
+
+ pdm0_default: pdm0_default {
+  group1 {
+   psels = <((((((1) * 32U) + (00)) & 0x1FFU) << 0U) | ((20U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (16)) & 0x1FFU) << 0U) | ((21U & 0xFFU) << 24U))>;
+  };
+ };
+
+ pdm0_sleep: pdm0_sleep {
+  group1 {
+   psels = <((((((1) * 32U) + (00)) & 0x1FFU) << 0U) | ((20U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (16)) & 0x1FFU) << 0U) | ((21U & 0xFFU) << 24U))>;
+    low-power-enable;
   };
  };
 
  pwm0_default: pwm0_default {
   group1 {
-   psels = <((((((0) * 32U) + (13)) & 0x1FFU) << 0U) | ((22U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((22U & 0xFFU) << 24U))>;
    nordic,invert;
   };
  };
 
  pwm0_sleep: pwm0_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (13)) & 0x1FFU) << 0U) | ((22U & 0xFFU) << 24U))>;
-   low-power-enable;
-  };
- };
-
- spi0_default: spi0_default {
-  group1 {
-   psels = <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (29)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
-  };
- };
-
- spi0_sleep: spi0_sleep {
-  group1 {
-   psels = <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (29)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
-   low-power-enable;
-  };
- };
-
- spi1_default: spi1_default {
-  group1 {
-   psels = <((((((0) * 32U) + (31)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (30)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (8)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
-  };
- };
-
- spi1_sleep: spi1_sleep {
-  group1 {
-   psels = <((((((0) * 32U) + (31)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (30)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (8)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((22U & 0xFFU) << 24U))>;
    low-power-enable;
   };
  };
 
  spi2_default: spi2_default {
   group1 {
-   psels = <((((((0) * 32U) + (19)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+   psels = <((((((1) * 32U) + (13)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+    <((((((1) * 32U) + (15)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
+    <((((((1) * 32U) + (14)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
   };
  };
 
  spi2_sleep: spi2_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (19)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+   psels = <((((((1) * 32U) + (13)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+    <((((((1) * 32U) + (15)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
+    <((((((1) * 32U) + (14)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+   low-power-enable;
+  };
+ };
+
+ spi3_default: spi3_default {
+  group1 {
+   psels = <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+    <((((((0) * 32U) + (24)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
+  };
+ };
+
+ spi3_sleep: spi3_sleep {
+  group1 {
+   psels = <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (24)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
    low-power-enable;
   };
  };
 
  qspi_default: qspi_default {
   group1 {
-   psels = <((((((0) * 32U) + (19)) & 0x1FFU) << 0U) | ((29U & 0xFFU) << 24U))>,
+   psels = <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((29U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((31U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((32U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (24)) & 0x1FFU) << 0U) | ((32U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (22)) & 0x1FFU) << 0U) | ((33U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (23)) & 0x1FFU) << 0U) | ((34U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((30U & 0xFFU) << 24U))>;
-   nordic,drive-mode = <3U>;
+    <((((((0) * 32U) + (25)) & 0x1FFU) << 0U) | ((30U & 0xFFU) << 24U))>;
   };
  };
 
  qspi_sleep: qspi_sleep {
   group1 {
-   psels = <((((((0) * 32U) + (19)) & 0x1FFU) << 0U) | ((29U & 0xFFU) << 24U))>,
+   psels = <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((29U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (20)) & 0x1FFU) << 0U) | ((31U & 0xFFU) << 24U))>,
-    <((((((0) * 32U) + (21)) & 0x1FFU) << 0U) | ((32U & 0xFFU) << 24U))>,
+    <((((((0) * 32U) + (24)) & 0x1FFU) << 0U) | ((32U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (22)) & 0x1FFU) << 0U) | ((33U & 0xFFU) << 24U))>,
     <((((((0) * 32U) + (23)) & 0x1FFU) << 0U) | ((34U & 0xFFU) << 24U))>;
    low-power-enable;
   };
   group2 {
-   psels = <((((((0) * 32U) + (17)) & 0x1FFU) << 0U) | ((30U & 0xFFU) << 24U))>;
+   psels = <((((((0) * 32U) + (25)) & 0x1FFU) << 0U) | ((30U & 0xFFU) << 24U))>;
    low-power-enable;
    bias-pull-up;
   };
  };
-
- spi3_default: spi3_default {
-  group1 {
-   psels = <((((((1) * 32U) + (15)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (14)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (13)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>;
-  };
- };
-
- spi3_sleep: spi3_sleep {
-  group1 {
-   psels = <((((((1) * 32U) + (15)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (14)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>,
-    <((((((1) * 32U) + (13)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>;
-   low-power-enable;
-  };
- };
-
 };
-# 11 "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts" 2
+# 11 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 2
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/seeed_xiao_connector.dtsi" 1
+
+
+
+
+
 
 
 / {
- model = "Nordic nRF52840 DK NRF52840";
- compatible = "nordic,nrf52840-dk-nrf52840";
+ xiao_d: connector {
+  compatible = "seeed,xiao-gpio";
+  #gpio-cells = <2>;
+  gpio-map-mask = <0xffffffff 0xffffffc0>;
+  gpio-map-pass-thru = <0 0x3f>;
+  gpio-map
+   = <0 0 &gpio0 2 0>
+   , <1 0 &gpio0 3 0>
+   , <2 0 &gpio0 28 0>
+   , <3 0 &gpio0 29 0>
+   , <4 0 &gpio0 4 0>
+   , <5 0 &gpio0 5 0>
+   , <6 0 &gpio1 11 0>
+   , <7 0 &gpio1 12 0>
+   , <8 0 &gpio1 13 0>
+   , <9 0 &gpio1 14 0>
+   , <10 0 &gpio1 15 0>
+   ;
+ };
+};
 
+xiao_spi: &spi2 {};
+xiao_i2c: &i2c1 {};
+xiao_serial: &uart0 {};
+xiao_adc: &adc {};
+# 12 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 2
+
+/ {
  chosen {
-  zephyr,console = &uart0;
-  zephyr,shell-uart = &uart0;
-  zephyr,uart-mcumgr = &uart0;
-  zephyr,bt-mon-uart = &uart0;
-  zephyr,bt-c2h-uart = &uart0;
   zephyr,ieee802154 = &ieee802154;
  };
 
  leds {
   compatible = "gpio-leds";
   led0: led_0 {
-   gpios = <&gpio0 13 (1 << 0)>;
-   label = "Green LED 0";
+   gpios = <&gpio0 26 (1 << 0)>;
+   label = "Red LED";
   };
   led1: led_1 {
-   gpios = <&gpio0 14 (1 << 0)>;
-   label = "Green LED 1";
+   gpios = <&gpio0 30 (1 << 0)>;
+   label = "Green LED";
   };
   led2: led_2 {
-   gpios = <&gpio0 15 (1 << 0)>;
-   label = "Green LED 2";
-  };
-  led3: led_3 {
-   gpios = <&gpio0 16 (1 << 0)>;
-   label = "Green LED 3";
+   gpios = <&gpio0 6 (1 << 0)>;
+   label = "Blue LED";
   };
  };
 
@@ -1015,83 +1007,13 @@
   };
  };
 
- buttons {
-  compatible = "gpio-keys";
-  button0: button_0 {
-   gpios = <&gpio0 11 ((1 << 4) | (1 << 0))>;
-   label = "Push button switch 0";
-   zephyr,code = <11>;
-  };
-  button1: button_1 {
-   gpios = <&gpio0 12 ((1 << 4) | (1 << 0))>;
-   label = "Push button switch 1";
-   zephyr,code = <2>;
-  };
-  button2: button_2 {
-   gpios = <&gpio0 24 ((1 << 4) | (1 << 0))>;
-   label = "Push button switch 2";
-   zephyr,code = <3>;
-  };
-  button3: button_3 {
-   gpios = <&gpio0 25 ((1 << 4) | (1 << 0))>;
-   label = "Push button switch 3";
-   zephyr,code = <4>;
-  };
- };
-
- arduino_header: connector {
-  compatible = "arduino-header-r3";
-  #gpio-cells = <2>;
-  gpio-map-mask = <0xffffffff 0xffffffc0>;
-  gpio-map-pass-thru = <0 0x3f>;
-  gpio-map = <0 0 &gpio0 3 0>,
-      <1 0 &gpio0 4 0>,
-      <2 0 &gpio0 28 0>,
-      <3 0 &gpio0 29 0>,
-      <4 0 &gpio0 30 0>,
-      <5 0 &gpio0 31 0>,
-      <6 0 &gpio1 1 0>,
-      <7 0 &gpio1 2 0>,
-      <8 0 &gpio1 3 0>,
-      <9 0 &gpio1 4 0>,
-      <10 0 &gpio1 5 0>,
-      <11 0 &gpio1 6 0>,
-      <12 0 &gpio1 7 0>,
-      <13 0 &gpio1 8 0>,
-      <14 0 &gpio1 10 0>,
-      <15 0 &gpio1 11 0>,
-      <16 0 &gpio1 12 0>,
-      <17 0 &gpio1 13 0>,
-      <18 0 &gpio1 14 0>,
-      <19 0 &gpio1 15 0>,
-      <20 0 &gpio0 26 0>,
-      <21 0 &gpio0 27 0>;
- };
-
- arduino_adc: analog-connector {
-  compatible = "arduino,uno-adc";
-  #io-channel-cells = <1>;
-  io-channel-map = <0 &adc 1>,
-     <1 &adc 2>,
-     <2 &adc 4>,
-     <3 &adc 5>,
-     <4 &adc 6>,
-     <5 &adc 7>;
- };
-
 
  aliases {
   led0 = &led0;
   led1 = &led1;
   led2 = &led2;
-  led3 = &led3;
   pwm-led0 = &pwm_led0;
-  sw0 = &button0;
-  sw1 = &button1;
-  sw2 = &button2;
-  sw3 = &button3;
   bootloader-led0 = &led0;
-  mcuboot-button0 = &button0;
   mcuboot-led0 = &led0;
   watchdog0 = &wdt0;
  };
@@ -1119,18 +1041,10 @@
 
 &gpio0 {
  status = "okay";
- gpio-reserved-ranges = <0 2>, <6 1>, <8 3>, <17 7>;
- gpio-line-names = "XL1", "XL2", "AREF", "A0", "A1", "RTS", "TXD",
-  "CTS", "RXD", "NFC1", "NFC2", "BUTTON1", "BUTTON2", "LED1",
-  "LED2", "LED3", "LED4", "QSPI CS", "RESET", "QSPI CLK",
-  "QSPI DIO0", "QSPI DIO1", "QSPI DIO2", "QSPI DIO3","BUTTON3",
-  "BUTTON4", "SDA", "SCL", "A2", "A3", "A4", "A5";
 };
 
 &gpio1 {
  status = "okay";
- gpio-line-names = "", "D0", "D1", "D2", "D3", "D4", "D5", "D6",
-  "D7", "", "D8", "D9", "D10", "D11", "D12", "D13";
 };
 
 &uart0 {
@@ -1142,25 +1056,10 @@
  pinctrl-names = "default", "sleep";
 };
 
-arduino_serial: &uart1 {
- current-speed = <115200>;
- pinctrl-0 = <&uart1_default>;
- pinctrl-1 = <&uart1_sleep>;
- pinctrl-names = "default", "sleep";
-};
-
-arduino_i2c: &i2c0 {
- compatible = "nordic,nrf-twi";
- status = "okay";
- pinctrl-0 = <&i2c0_default>;
- pinctrl-1 = <&i2c0_sleep>;
- pinctrl-names = "default", "sleep";
-};
-
 &i2c1 {
  compatible = "nordic,nrf-twi";
 
-
+ status = "okay";
  pinctrl-0 = <&i2c1_default>;
  pinctrl-1 = <&i2c1_sleep>;
  pinctrl-names = "default", "sleep";
@@ -1173,26 +1072,9 @@ arduino_i2c: &i2c0 {
  pinctrl-names = "default", "sleep";
 };
 
-&spi0 {
- compatible = "nordic,nrf-spi";
-
-
- pinctrl-0 = <&spi0_default>;
- pinctrl-1 = <&spi0_sleep>;
- pinctrl-names = "default", "sleep";
-};
-
-&spi1 {
- compatible = "nordic,nrf-spi";
- status = "okay";
- pinctrl-0 = <&spi1_default>;
- pinctrl-1 = <&spi1_sleep>;
- pinctrl-names = "default", "sleep";
-};
-
 &spi2 {
  compatible = "nordic,nrf-spi";
- status = "disabled";
+ status = "okay";
  pinctrl-0 = <&spi2_default>;
  pinctrl-1 = <&spi2_sleep>;
  pinctrl-names = "default", "sleep";
@@ -1203,34 +1085,22 @@ arduino_i2c: &i2c0 {
  pinctrl-0 = <&qspi_default>;
  pinctrl-1 = <&qspi_sleep>;
  pinctrl-names = "default", "sleep";
- mx25r64: mx25r6435f@0 {
+ p25q16h: p25q16h@0 {
   compatible = "nordic,qspi-nor";
   reg = <0>;
-
-  writeoc = "pp4io";
-
-  readoc = "read4io";
-  sck-frequency = <8000000>;
-  jedec-id = [c2 28 17];
+  sck-frequency = <104000000>;
+  quad-enable-requirements = "S2B1v1";
+  jedec-id = [85 60 15];
   sfdp-bfp = [
-   e5 20 f1 ff ff ff ff 03 44 eb 08 6b 08 3b 04 bb
+   e5 20 f1 ff ff ff ff 00 44 eb 08 6b 08 3b 80 bb
    ee ff ff ff ff ff 00 ff ff ff 00 ff 0c 20 0f 52
-   10 d8 00 ff 23 72 f5 00 82 ed 04 cc 44 83 68 44
-   30 b0 30 b0 f7 c4 d5 5c 00 be 29 ff f0 d0 ff ff
+   10 d8 08 81
   ];
-  size = <67108864>;
+  size = <16777216>;
   has-dpd;
-  t-enter-dpd = <10000>;
-  t-exit-dpd = <35000>;
+  t-enter-dpd = <3000>;
+  t-exit-dpd = <8000>;
  };
-};
-
-arduino_spi: &spi3 {
- status = "okay";
- cs-gpios = <&arduino_header 16 (1 << 0)>;
- pinctrl-0 = <&spi3_default>;
- pinctrl-1 = <&spi3_sleep>;
- pinctrl-names = "default", "sleep";
 };
 
 &ieee802154 {
@@ -1241,43 +1111,92 @@ zephyr_udc0: &usbd {
  compatible = "nordic,nrf-usbd";
  status = "okay";
 };
+
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/boards/common/usb/cdc_acm_serial.dtsi" 1 3 4
+
+
+
+
+
+
+/ {
+ chosen {
+  zephyr,console = &board_cdc_acm_uart;
+  zephyr,shell-uart = &board_cdc_acm_uart;
+  zephyr,uart-mcumgr = &board_cdc_acm_uart;
+  zephyr,bt-mon-uart = &board_cdc_acm_uart;
+  zephyr,bt-c2h-uart = &board_cdc_acm_uart;
+ };
+};
+
+&zephyr_udc0 {
+ board_cdc_acm_uart: board_cdc_acm_uart {
+  compatible = "zephyr,cdc-acm-uart";
+ };
+};
+# 147 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi" 2
+# 9 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts" 2
+
+# 1 "/opt/nordic/ncs/v3.0.2/zephyr/include/zephyr/dt-bindings/gpio/nordic-nrf-gpio.h" 1 3 4
+# 11 "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts" 2
+
+/ {
+ model = "Seeed XIAO BLE Sense";
+ compatible = "seeed,xiao-ble", "seeed,xiao-ble-sense";
+
+ msm261d3526hicpm-c-en {
+  compatible = "regulator-fixed";
+  enable-gpios = <&gpio1 10 (((0U << 8U) | (1U << 9U)) | (0 << 0))>;
+  regulator-name = "MSM261D3526HICPM-C-EN";
+ };
+
+ lsm6ds3tr-c-en {
+  compatible = "regulator-fixed-sync", "regulator-fixed";
+  enable-gpios = <&gpio1 8 (((0U << 8U) | (1U << 9U)) | (0 << 0))>;
+  regulator-name = "LSM6DS3TR_C_EN";
+  regulator-boot-on;
+  startup-delay-us = <3000>;
+ };
+};
+
+&i2c0 {
+ compatible = "nordic,nrf-twim";
+
+ status = "okay";
+ pinctrl-0 = <&i2c0_default>;
+ pinctrl-1 = <&i2c0_sleep>;
+ pinctrl-names = "default", "sleep";
+ clock-frequency = <400000>;
+
+ lsm6ds3tr_c: lsm6ds3tr-c@6a {
+  compatible = "st,lsm6dsl";
+  reg = <0x6a>;
+  irq-gpios = <&gpio0 11 (0 << 0)>;
+  status = "okay";
+ };
+};
+
+&pdm0 {
+ pinctrl-0 = <&pdm0_default>;
+ pinctrl-1 = <&pdm0_sleep>;
+ pinctrl-names = "default", "sleep";
+ clock-source = "PCLK32M";
+};
 # 0 "<command-line>" 2
-# 1 "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/nrf52840dk_nrf52840.overlay" 1
-# 16 "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/nrf52840dk_nrf52840.overlay"
+# 1 "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/boards/xiao_ble_nrf52840_sense.overlay" 1
+# 20 "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/boards/xiao_ble_nrf52840_sense.overlay"
 / {
  aliases {
-  ads1292r-spi = &spi1;
+  ads1292r-spi = &spi2;
  };
 };
 
-&spi1 {
- compatible = "nordic,nrf-spim";
+&i2c1 {
+ status = "disabled";
+};
+
+dmic_dev: &pdm0 {
  status = "okay";
-
- pinctrl-0 = <&spi1_default>;
- pinctrl-1 = <&spi1_sleep>;
- pinctrl-names = "default", "sleep";
-
-
-};
-
-&pinctrl {
- spi1_default: spi1_default {
-  group1 {
-   psels = <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-           <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-           <((((((1) * 32U) + (8)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
-  };
- };
-
- spi1_sleep: spi1_sleep {
-  group1 {
-   psels = <((((((0) * 32U) + (27)) & 0x1FFU) << 0U) | ((4U & 0xFFU) << 24U))>,
-           <((((((0) * 32U) + (26)) & 0x1FFU) << 0U) | ((5U & 0xFFU) << 24U))>,
-           <((((((1) * 32U) + (8)) & 0x1FFU) << 0U) | ((6U & 0xFFU) << 24U))>;
-   low-power-enable;
-  };
- };
 };
 # 0 "<command-line>" 2
 # 1 "/opt/nordic/ncs/v3.0.2/zephyr/misc/empty_file.c"

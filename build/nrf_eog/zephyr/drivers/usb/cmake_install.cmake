@@ -39,6 +39,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/zephyr/drivers/usb/device/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/zephyr/drivers/usb/common/cmake_install.cmake")
 endif()
 

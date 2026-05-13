@@ -1,14 +1,14 @@
 /**
  * ADS1292R SPI Driver Header
  *
- * Pin connections (nRF52840 DK - conflict-free):
- *   SCK   -> P0.27
- *   MOSI  -> P0.26
- *   MISO  -> P1.08
- *   CS    -> P0.31
- *   DRDY  -> P0.03
- *   START -> P0.04
- *   PWDN  -> P0.28
+ * Pin connections (XIAO BLE Sense - PCA10056 alternative pads):
+ *   SCK   -> P1.13 (D8)
+ *   MOSI  -> P1.15 (D10)
+ *   MISO  -> P1.14 (D9)
+ *   CS    -> P0.29 (D3)   manual GPIO
+ *   DRDY  -> P0.03 (D1)
+ *   START -> P0.04 (D4)
+ *   PWDN  -> P0.28 (D2)
  */
 
 #ifndef ADS1292R_H

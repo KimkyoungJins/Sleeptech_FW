@@ -1,4 +1,4 @@
-# Install script for directory: /opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk
+# Install script for directory: /opt/nordic/ncs/v3.0.2/zephyr/drivers/audio
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -40,6 +40,6 @@ endif()
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/zephyr/boards/nordic/nrf52840dk/install_local_manifest.txt"
+  file(WRITE "/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/zephyr/drivers/audio/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()

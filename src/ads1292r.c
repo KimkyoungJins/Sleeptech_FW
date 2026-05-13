@@ -13,7 +13,7 @@
 LOG_MODULE_REGISTER(ads1292r, LOG_LEVEL_INF);
 
 /* ===== Pin Definitions ===== */
-#define CS_PIN    31  /* P0.31 */
+#define CS_PIN    29  /* P0.29 (XIAO BLE Sense D3) */
 
 /* ===== SPI Device (no CS in SPI config - we handle it manually) ===== */
 static const struct device *spi_dev;
@@ -100,8 +100,8 @@ int ads1292r_init(void)
 {
 	int ret;
 
-	/* Get SPI device */
-	spi_dev = DEVICE_DT_GET(DT_NODELABEL(spi1));
+	/* Get SPI device from board alias */
+	spi_dev = DEVICE_DT_GET(DT_ALIAS(ads1292r_spi));
 	if (!device_is_ready(spi_dev)) {
 		LOG_ERR("SPI device not ready");
 		return -ENODEV;

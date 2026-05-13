@@ -1,5 +1,6 @@
 empty_file.o: /opt/nordic/ncs/v3.0.2/zephyr/misc/empty_file.c \
- /opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.dts \
+ /opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts \
+ /opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble_common.dtsi \
  /opt/nordic/ncs/v3.0.2/zephyr/dts/arm/nordic/nrf52840_qiaa.dtsi \
  /opt/nordic/ncs/v3.0.2/zephyr/dts/common/mem.h \
  /opt/nordic/ncs/v3.0.2/zephyr/dts/arm/nordic/nrf52840.dtsi \
@@ -27,6 +28,9 @@ empty_file.o: /opt/nordic/ncs/v3.0.2/zephyr/misc/empty_file.c \
  /opt/nordic/ncs/v3.0.2/zephyr/include/zephyr/dt-bindings/adc/nrf-saadc-v2.h \
  /opt/nordic/ncs/v3.0.2/zephyr/include/zephyr/dt-bindings/adc/nrf-saadc.h \
  /opt/nordic/ncs/v3.0.2/zephyr/include/zephyr/dt-bindings/regulator/nrf5x.h \
- /opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition.dtsi \
- /opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/nrf52840dk_nrf52840-pinctrl.dtsi \
- /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/nrf52840dk_nrf52840.overlay
+ /opt/nordic/ncs/v3.0.2/zephyr/dts/common/nordic/nrf52840_partition_uf2_sdv7.dtsi \
+ /opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/xiao_ble-pinctrl.dtsi \
+ /opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/seeed_xiao_connector.dtsi \
+ /opt/nordic/ncs/v3.0.2/zephyr/boards/common/usb/cdc_acm_serial.dtsi \
+ /opt/nordic/ncs/v3.0.2/zephyr/include/zephyr/dt-bindings/gpio/nordic-nrf-gpio.h \
+ /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/boards/xiao_ble_nrf52840_sense.overlay

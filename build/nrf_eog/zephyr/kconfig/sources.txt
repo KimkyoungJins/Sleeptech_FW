@@ -5,7 +5,7 @@
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/arch/Kconfig
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/boards/Kconfig
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/boards/Kconfig.defconfig
-/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/boards/Kconfig.nrf52840dk
+/Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/boards/Kconfig.xiao_ble
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/soc/Kconfig
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/soc/Kconfig.defconfig
 /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/nrf_eog/Kconfig/soc/Kconfig.soc
@@ -445,8 +445,9 @@
 /opt/nordic/ncs/v3.0.2/zephyr/arch/xtensa/Kconfig
 /opt/nordic/ncs/v3.0.2/zephyr/boards/Kconfig
 /opt/nordic/ncs/v3.0.2/zephyr/boards/Kconfig.v2
-/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/Kconfig.defconfig
-/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/Kconfig.nrf52840dk
+/opt/nordic/ncs/v3.0.2/zephyr/boards/common/usb/Kconfig.cdc_acm_serial.defconfig
+/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/Kconfig.defconfig
+/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/Kconfig.xiao_ble
 /opt/nordic/ncs/v3.0.2/zephyr/boards/shields/adafruit_2_8_tft_touch_v2/Kconfig.defconfig
 /opt/nordic/ncs/v3.0.2/zephyr/boards/shields/adafruit_2_8_tft_touch_v2/Kconfig.shield
 /opt/nordic/ncs/v3.0.2/zephyr/boards/shields/adafruit_adalogger_featherwing/Kconfig.shield

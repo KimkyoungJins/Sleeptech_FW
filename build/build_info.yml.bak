@@ -1,9 +1,9 @@
 cmake:
   board:
-    name: nrf52840dk
+    name: xiao_ble
     path:
-     - /opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk
-    qualifiers: nrf52840
+     - /opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble
+    qualifiers: nrf52840/sense
     revision: 
   images:
    - name: nrf_eog
@@ -17,6 +17,6 @@ cmake:
      - /Users/kim_kyoungkun/Desktop/Embeded/Capston2/nrf_eog/build/_sysbuild/empty.conf
 version: 0.1.0
 west:
-  command: /opt/anaconda3/bin/west build -b nrf52840dk/nrf52840 -p
+  command: /opt/anaconda3/bin/west build -b xiao_ble/nrf52840/sense -p
   topdir: /opt/nordic/ncs/v3.0.2
   version: 1.5.0

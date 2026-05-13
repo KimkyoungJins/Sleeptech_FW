@@ -1,2 +1,2 @@
 # Load Sysbuild board Kconfig descriptions.
-osource "/opt/nordic/ncs/v3.0.2/zephyr/boards/nordic/nrf52840dk/Kconfig.sysbuild"
+osource "/opt/nordic/ncs/v3.0.2/zephyr/boards/seeed/xiao_ble/Kconfig.sysbuild"
